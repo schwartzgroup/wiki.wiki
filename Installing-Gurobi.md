@@ -84,7 +84,7 @@ Verify that everything is OK:
 systemctl status rstudio-server
 ```
 
-### Step 6: Install the R package
+# Step 6: Install the R package
 
 Once the above is complete, we can install the R package itself. First, we need to see where R searches for packages using `.libPaths`:
 
