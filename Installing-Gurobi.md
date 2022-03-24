@@ -64,7 +64,7 @@ LD_LIBRARY_PATH="/usr/local/lib:/opt/gurobi951/linux64/lib"
 GUROBI_HOME=/opt/gurobi951/linux64
 ```
 
-### Step 5: Install for RStudio Server users
+### Step 5: Enable for RStudio Server users
 
 For whatever reason, RStudio Server does not respect `/etc/environment`. Therefore, we need to [modify `LD_LIBRARY_PATH` manually](https://withr.github.io/ld-library-path/). To do this, we just need to add the following line to `/etc/rstudio/rserver.conf`:
 
@@ -82,4 +82,31 @@ Verify that everything is OK:
 
 ```bash
 systemctl status rstudio-server
+```
+
+### Step 6: Install the R package
+
+Once the above is complete, we can install the R package itself. First, we need to see where R searches for packages using `.libPaths`:
+
+```r
+> .libPaths()
+[1] "/usr/local/lib/R/site-library" "/usr/lib/R/site-library"      
+[3] "/usr/lib/R/library"           
+```
+
+From the above, it seems like `/usr/lib/R/site-library` might be a good choice. Now, we can install Gurobi and its dependency `slam`:
+
+```r
+# Be sure to run as root
+install.packages("slam", repos = "https://cran.r-project.org", lib = "/usr/lib/R/site-library")
+install.packages("/opt/gurobi951/linux64/R/gurobi_9.5-1_R_4.1.1.tar.gz", repos = NULL, lib = "/usr/lib/R/site-library")
+```
+
+Confirm that it works:
+
+```r
+> library(gurobi)
+Loading required package: slam
+Warning message:
+package ‘gurobi’ was built under R version 4.1.1 
 ```
