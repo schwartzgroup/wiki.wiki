@@ -1,6 +1,6 @@
 `RQPD` cannot be installed from CRAN and needs to be installed manually.
 
-### Step 1: Clone the RQPD Subversion repository
+# Step 1: Clone the RQPD Subversion repository
 
 The RQPD source code is available [on R-Forge](https://rqpd.r-forge.r-project.org/) in a Subversion repository that we can clone:
 
@@ -8,7 +8,7 @@ The RQPD source code is available [on R-Forge](https://rqpd.r-forge.r-project.or
 svn checkout svn://scm.r-forge.r-project.org/svnroot/rqpd/
 ```
 
-### Step 2: Install
+# Step 2: Install
 
 From here, we can install RQPD. We also need to install all dependencies manually since we are not using CRAN:
 
