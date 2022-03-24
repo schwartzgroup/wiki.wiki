@@ -1,1 +1,1 @@
-Welcome to the wiki wiki!
+Welcome to the wiki! Use the sidebar at the right to search for / navigate to different pages.
